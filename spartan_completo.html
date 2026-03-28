@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spartan Accessories - Loja de Equipamentos e Uniformes de Luta</title>
+    <style>
+        /* ============================================
+           SPARTAN ACCESSORIES - ESTILOS GLOBAIS
+           Design: Preto, Vermelho e Dourado
+           ============================================ */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cor-primaria: #DC2626;
+            --cor-secundaria: #000000;
+            --cor-destaque: #F59E0B;
+            --cor-texto: #FFFFFF;
+            --cor-texto-secundario: #D1D5DB;
+            --cor-fundo: #0F0F0F;
+            --cor-card: #1A1A1A;
+            --cor-borda: #2D2D2D;
+            --transicao: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+
+        .container-app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ============================================
+           HEADER E NAVEGAÇÃO
+           ============================================ */
+
+        .header {
+            background-color: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--cor-borda);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+            transition: var(--transicao);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+        }
+
+        .nav-desktop {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--cor-texto);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: var(--transicao);
+            cursor: pointer;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cor-destaque), var(--cor-primaria));
+            transition: var(--transicao);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--cor-destaque);
+        }
+
+        .carrinho-icon-container {
+            position: relative;
+        }
+
+        .carrinho-icon {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transicao);
+        }
+
+        .carrinho-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .carrinho-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--cor-primaria);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .carrinho-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 2rem;
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            width: 350px;
+            max-height: 500px;
+            overflow-y: auto;
+            z-index: 200;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .carrinho-dropdown.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .carrinho-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .carrinho-header h3 {
+            font-size: 1.1rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--cor-texto);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transicao);
+        }
+
+        .close-btn:hover {
+            color: var(--cor-primaria);
+        }
+
+        .carrinho-items {
+            padding: 1rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .carrinho-vazio {
+            text-align: center;
+            color: var(--cor-texto-secundario);
+            padding: 1rem;
+        }
+
+        .carrinho-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .carrinho-item:last-child {
+            border-bottom: none;
+        }
+
+        .carrinho-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--cor-borda);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .carrinho-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ============================================
+           PÁGINAS
+           ============================================ */
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+
+        .hero {
+            background: linear-gradient(135deg, #000000 0%, #1A1A1A 100%);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 20%;
+            left: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            border-radius: 50px;
+            color: var(--cor-destaque);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--cor-destaque) 0%, var(--cor-primaria) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .accent-text {
+            color: var(--cor-destaque);
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--cor-texto-secundario);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ============================================
+           BOTÕES
+           ============================================ */
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicao);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--cor-primaria);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #B91C1C;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--cor-destaque);
+            color: var(--cor-destaque);
+            background-color: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--cor-destaque);
+            color: var(--cor-secundaria);
+        }
+
+        .btn-accent {
+            background-color: var(--cor-destaque);
+            color: var(--cor-secundaria);
+        }
+
+        .btn-accent:hover {
+            background-color: #D97706;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--cor-card);
+            color: var(--cor-texto);
+            border: 1px solid var(--cor-borda);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--cor-borda);
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* ============================================
+           SEÇÕES
+           ============================================ */
+
+        .diferenciais,
+        .produtos-destaque,
+        .cta-section {
+            padding: 4rem 2rem;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cor-destaque), var(--cor-primaria));
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* ============================================
+           CARDS
+           ============================================ */
+
+        .card-premium {
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: var(--transicao);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cor-destaque), transparent);
+        }
+
+        .card-premium:hover {
+            transform: translateY(-8px);
+            border-color: var(--cor-primaria);
+            box-shadow: 0 15px 40px rgba(220, 38, 38, 0.2);
+        }
+
+        .card-premium h3 {
+            color: var(--cor-destaque);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card-premium p {
+            color: var(--cor-texto-secundario);
+            line-height: 1.7;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-produto {
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transicao);
+        }
+
+        .card-produto:hover {
+            transform: translateY(-8px);
+            border-color: var(--cor-primaria);
+            box-shadow: 0 15px 40px rgba(220, 38, 38, 0.2);
+        }
+
+        .produto-imagem {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(245, 158, 11, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .produto-icon {
+            font-size: 4rem;
+            opacity: 0.5;
+        }
+
+        .produto-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--cor-primaria);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .produto-info {
+            padding: 1.5rem;
+        }
+
+        .produto-info h3 {
+            color: var(--cor-destaque);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .produto-info p {
+            color: var(--cor-texto-secundario);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .produto-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: var(--cor-destaque);
+            font-size: 0.9rem;
+        }
+
+        .produto-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preco {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--cor-primaria);
+        }
+
+        /* ============================================
+           CTA SECTION
+           ============================================ */
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--cor-primaria), #8B1E1E);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* ============================================
+           PAGE HEADER
+           ============================================ */
+
+        .page-header {
+            background: linear-gradient(135deg, #000000 0%, #1A1A1A 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--cor-texto-secundario);
+            font-size: 1.1rem;
+        }
+
+        /* ============================================
+           FILTROS
+           ============================================ */
+
+        .filtros-section {
+            padding: 2rem;
+            border-bottom: 1px solid var(--cor-borda);
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .filtros-container h3 {
+            margin-bottom: 1rem;
+        }
+
+        .filtros {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filtro-btn {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            color: var(--cor-texto);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transicao);
+        }
+
+        .filtro-btn:hover,
+        .filtro-btn.active {
+            background-color: var(--cor-primaria);
+            border-color: var(--cor-primaria);
+        }
+
+        /* ============================================
+           PRODUTOS SECTION
+           ============================================ */
+
+        .produtos-section {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        .produtos-grid-large {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .card-produto-grande {
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transicao);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .card-produto-grande:hover {
+            border-color: var(--cor-primaria);
+            box-shadow: 0 15px 40px rgba(220, 38, 38, 0.2);
+        }
+
+        .produto-imagem-grande {
+            height: 250px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(245, 158, 11, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .produto-imagem-grande img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .produto-info-grande {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .produto-info-grande h3 {
+            color: var(--cor-destaque);
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .descricao {
+            color: var(--cor-texto-secundario);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .specs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: var(--cor-texto-secundario);
+        }
+
+        .specs span::before {
+            content: '✓ ';
+            color: var(--cor-destaque);
+            font-weight: bold;
+        }
+
+        .produto-footer-grande {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .preco-grande {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--cor-primaria);
+        }
+
+        /* ============================================
+           SOBRE SECTION
+           ============================================ */
+
+        .missao-visao {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .mvv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .mvv-card {
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .mvv-card h3 {
+            color: var(--cor-destaque);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .mvv-card p {
+            color: var(--cor-texto-secundario);
+            line-height: 1.7;
+        }
+
+        .timeline {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .timeline h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+        }
+
+        .timeline-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .timeline-item {
+            background-color: var(--cor-card);
+            border-left: 3px solid var(--cor-primaria);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--cor-destaque);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h4 {
+            color: var(--cor-texto);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--cor-texto-secundario);
+            font-size: 0.9rem;
+        }
+
+        .estatisticas {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .estatisticas h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: var(--cor-destaque);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: var(--cor-texto-secundario);
+        }
+
+        /* ============================================
+           CONTATO SECTION
+           ============================================ */
+
+        .contato-section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        .contato-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contato-info h2,
+        .contato-form h2 {
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .info-card {
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-card h3 {
+            color: var(--cor-destaque);
+            margin-bottom: 0.75rem;
+        }
+
+        .info-card p {
+            color: var(--cor-texto-secundario);
+        }
+
+        .info-card a {
+            color: var(--cor-destaque);
+            text-decoration: none;
+            transition: var(--transicao);
+        }
+
+        .info-card a:hover {
+            color: var(--cor-primaria);
+        }
+
+        .redes-sociais {
+            margin-top: 2rem;
+        }
+
+        .redes-sociais h3 {
+            color: var(--cor-destaque);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            color: var(--cor-texto);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: var(--transicao);
+        }
+
+        .social-link:hover {
+            background-color: var(--cor-primaria);
+            border-color: var(--cor-primaria);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--cor-texto);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            color: var(--cor-texto);
+            border-radius: 8px;
+            font-family: inherit;
+            transition: var(--transicao);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .faq-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+        }
+
+        .faq-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .faq-item {
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .faq-item h3 {
+            color: var(--cor-destaque);
+            margin-bottom: 1rem;
+        }
+
+        .faq-item p {
+            color: var(--cor-texto-secundario);
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           CARRINHO PAGE
+           ============================================ */
+
+        .carrinho-page {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        .carrinho-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .carrinho-items-container h2 {
+            margin-bottom: 2rem;
+        }
+
+        .carrinho-items-list {
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .carrinho-vazio-page {
+            text-align: center;
+            color: var(--cor-texto-secundario);
+            padding: 2rem;
+        }
+
+        .carrinho-item-page {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .carrinho-item-page:last-child {
+            border-bottom: none;
+        }
+
+        .item-info h3 {
+            color: var(--cor-texto);
+            margin-bottom: 0.5rem;
+        }
+
+        .item-info p {
+            color: var(--cor-primaria);
+            font-weight: bold;
+        }
+
+        .item-quantidade {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .item-quantidade button {
+            width: 30px;
+            height: 30px;
+            background-color: var(--cor-borda);
+            border: 1px solid var(--cor-borda);
+            color: var(--cor-texto);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transicao);
+        }
+
+        .item-quantidade button:hover {
+            background-color: var(--cor-primaria);
+        }
+
+        .item-quantidade input {
+            width: 50px;
+            text-align: center;
+            background-color: transparent;
+            border: none;
+            color: var(--cor-texto);
+        }
+
+        .item-subtotal {
+            text-align: right;
+        }
+
+        .item-subtotal p {
+            color: var(--cor-primaria);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .btn-remover {
+            background-color: transparent;
+            border: none;
+            color: var(--cor-primaria);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transicao);
+        }
+
+        .btn-remover:hover {
+            color: #B91C1C;
+            transform: scale(1.2);
+        }
+
+        .carrinho-resumo {
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 2rem;
+            height: fit-content;
+        }
+
+        .carrinho-resumo h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .resumo-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--cor-borda);
+            color: var(--cor-texto-secundario);
+        }
+
+        .resumo-total {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--cor-texto);
+            margin: 1rem 0;
+        }
+
+        .cupom-section {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .cupom-section input {
+            flex: 1;
+            padding: 0.75rem;
+            background-color: var(--cor-borda);
+            border: 1px solid var(--cor-borda);
+            color: var(--cor-texto);
+            border-radius: 8px;
+        }
+
+        /* ============================================
+           CHECKOUT PAGE
+           ============================================ */
+
+        .checkout-section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .checkout-form {
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .form-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .form-section h3 {
+            color: var(--cor-destaque);
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-option input {
+            display: none;
+        }
+
+        .payment-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.5rem;
+            background-color: var(--cor-borda);
+            border: 2px solid var(--cor-borda);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transicao);
+        }
+
+        .payment-option input:checked + .payment-label {
+            border-color: var(--cor-primaria);
+            background-color: rgba(220, 38, 38, 0.1);
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+        }
+
+        .payment-title {
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .payment-details {
+            background-color: var(--cor-borda);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-details h4 {
+            color: var(--cor-destaque);
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .checkbox-group input {
+            margin-top: 0.25rem;
+        }
+
+        .checkbox-group label {
+            color: var(--cor-texto-secundario);
+        }
+
+        .checkbox-group a {
+            color: var(--cor-destaque);
+            text-decoration: none;
+        }
+
+        .checkout-resumo {
+            background-color: var(--cor-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 2rem;
+            height: fit-content;
+        }
+
+        .checkout-resumo h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .resumo-items {
+            margin-bottom: 1.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .resumo-linha {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--cor-borda);
+            color: var(--cor-texto-secundario);
+        }
+
+        .seguranca-info {
+            background-color: var(--cor-borda);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            color: var(--cor-texto-secundario);
+            margin-top: 1.5rem;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+
+        .footer {
+            background-color: var(--cor-card);
+            border-top: 1px solid var(--cor-borda);
+            padding: 3rem 2rem 1rem;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--cor-destaque);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: var(--cor-texto-secundario);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--cor-texto-secundario);
+            text-decoration: none;
+            transition: var(--transicao);
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: var(--cor-destaque);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--cor-borda);
+            color: var(--cor-texto-secundario);
+            font-size: 0.9rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ============================================
+           RESPONSIVIDADE
+           ============================================ */
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-desktop {
+                gap: 1rem;
+            }
+
+            .nav-link {
+                font-size: 0.85rem;
+            }
+
+            .diferenciais-grid,
+            .produtos-grid,
+            .mvv-grid,
+            .stats-grid,
+            .faq-container {
+                grid-template-columns: 1fr;
+            }
+
+            .card-produto-grande {
+                grid-template-columns: 1fr;
+            }
+
+            .contato-container,
+            .carrinho-container,
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+
+            .carrinho-item-page {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .item-subtotal {
+                text-align: left;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-lg {
+                width: 100%;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                padding: 1rem;
+            }
+
+            .nav-desktop {
+                gap: 0.5rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .diferenciais,
+            .produtos-destaque,
+            .cta-section {
+                padding: 2rem 1rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .page-header {
+                padding: 2rem 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .footer {
+                padding: 2rem 1rem 1rem;
+            }
+
+            .footer-content {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-app">
+        <!-- Header/Navigation -->
+        <header class="header">
+            <div class="header-container">
+                <div class="logo-section">
+                    <div style="font-size: 2rem; font-weight: bold; color: var(--cor-destaque);">⚔️ SPARTAN</div>
+                </div>
+                <nav class="nav-desktop">
+                    <a class="nav-link active" onclick="mostrarPagina('inicio')">Início</a>
+                    <a class="nav-link" onclick="mostrarPagina('produtos')">Produtos</a>
+                    <a class="nav-link" onclick="mostrarPagina('sobre')">Sobre</a>
+                    <a class="nav-link" onclick="mostrarPagina('contato')">Contato</a>
+                    <div class="carrinho-icon-container">
+                        <button class="carrinho-icon" onclick="toggleCarrinhoDropdown()">🛒</button>
+                        <span class="carrinho-badge" id="carrinho-badge">0</span>
+                    </div>
+                </nav>
+            </div>
+            <!-- Carrinho Dropdown -->
+            <div class="carrinho-dropdown" id="carrinho-dropdown">
+                <div class="carrinho-header">
+                    <h3>Seu Carrinho</h3>
+                    <button class="close-btn" onclick="toggleCarrinhoDropdown()">✕</button>
+                </div>
+                <div class="carrinho-items" id="carrinho-items">
+                    <p class="carrinho-vazio">Seu carrinho está vazio</p>
+                </div>
+                <div class="carrinho-footer">
+                    <div class="carrinho-total">
+                        <strong>Total:</strong>
+                        <span id="carrinho-total">R$ 0,00</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="mostrarPagina('carrinho')">Ver Carrinho</button>
+                    <button class="btn btn-accent" onclick="mostrarPagina('checkout')">Ir para Checkout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============================================
+             PÁGINA INICIAL
+             ============================================ -->
+        <div id="inicio" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge">⚡ Equipamentos de Elite</div>
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Vista a Força</span>
+                        <br>
+                        <span class="accent-text">Domine a Luta</span>
+                    </h1>
+                    <p class="hero-description">
+                        Equipamentos e uniformes de alta performance para lutadores que buscam excelência. Qualidade espartana, design premium, desempenho incomparável.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg" onclick="mostrarPagina('produtos')">Explorar Catálogo</button>
+                        <button class="btn btn-outline btn-lg" onclick="mostrarPagina('contato')">Fale Conosco</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diferenciais Section -->
+            <section class="diferenciais">
+                <div class="section-header">
+                    <h2>Por Que Escolher <span class="gradient-text">Spartan</span></h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="diferenciais-grid">
+                    <div class="card-premium">
+                        <div class="card-icon">🛡️</div>
+                        <h3>Qualidade Premium</h3>
+                        <p>Equipamentos testados e aprovados pelos melhores atletas. Cada produto passa por rigoroso controle de qualidade.</p>
+                    </div>
+
+                    <div class="card-premium">
+                        <div class="card-icon">🔥</div>
+                        <h3>Design Exclusivo</h3>
+                        <p>Uniformes com estilo e durabilidade que refletem sua garra. Designs criados por especialistas em luta.</p>
+                    </div>
+
+                    <div class="card-premium">
+                        <div class="card-icon">⚡</div>
+                        <h3>Entrega Rápida</h3>
+                        <p>Seu equipamento chega rápido para você não perder o treino. Logística eficiente em todo o Brasil.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Produtos em Destaque -->
+            <section class="produtos-destaque">
+                <div class="section-header">
+                    <h2>Produtos em <span class="gradient-text">Destaque</span></h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="produtos-grid">
+                    <div class="card-produto">
+                        <div class="produto-imagem">
+                            <div class="produto-badge">TOP</div>
+                            <div class="produto-icon">🥊</div>
+                        </div>
+                        <div class="produto-info">
+                            <h3>Luva de Boxe "Gladiador"</h3>
+                            <p>Couro premium, 12oz. Cor: Preto/Vermelho. Ajuste perfeito para treinos intensos.</p>
+                            <div class="produto-rating">
+                                <span class="stars">★★★★★</span>
+                            </div>
+                            <div class="produto-footer">
+                                <span class="preco">R$ 299,90</span>
+                                <button class="btn btn-small" onclick="adicionarAoCarrinho('Luva de Boxe Gladiador', 299.90)">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-produto">
+                        <div class="produto-imagem">
+                            <div class="produto-badge">BESTSELLER</div>
+                            <div class="produto-icon">👘</div>
+                        </div>
+                        <div class="produto-info">
+                            <h3>Kimono BJJ "Elite"</h3>
+                            <p>Tecido trançado 450g/m². Tamanhos A1-A4. Conforto e performance no tatame.</p>
+                            <div class="produto-rating">
+                                <span class="stars">★★★★★</span>
+                            </div>
+                            <div class="produto-footer">
+                                <span class="preco">R$ 450,00</span>
+                                <button class="btn btn-small" onclick="adicionarAoCarrinho('Kimono BJJ Elite', 450.00)">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-produto">
+                        <div class="produto-imagem">
+                            <div class="produto-badge">NOVO</div>
+                            <div class="produto-icon">🦷</div>
+                        </div>
+                        <div class="produto-info">
+                            <h3>Protetor Bucal "Defesa"</h3>
+                            <p>Dupla camada, moldável. Alta absorção de impacto. Sua segurança em primeiro lugar.</p>
+                            <div class="produto-rating">
+                                <span class="stars">★★★★★</span>
+                            </div>
+                            <div class="produto-footer">
+                                <span class="preco">R$ 79,90</span>
+                                <button class="btn btn-small" onclick="adicionarAoCarrinho('Protetor Bucal Defesa', 79.90)">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center" style="margin-top: 2rem;">
+                    <button class="btn btn-primary btn-lg" onclick="mostrarPagina('produtos')">Ver Todos os Produtos</button>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section">
+                <div class="cta-content">
+                    <h2>Pronto para Dominar?</h2>
+                    <p>Junte-se a milhares de lutadores que confiam na Spartan Accessories</p>
+                    <button class="btn btn-accent btn-lg" onclick="mostrarPagina('produtos')">Começar Agora</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================
+             PÁGINA PRODUTOS
+             ============================================ -->
+        <div id="produtos" class="page">
+            <section class="page-header">
+                <h1>Catálogo de Produtos</h1>
+                <p>Equipamentos de elite para lutadores campeões</p>
+            </section>
+
+            <section class="filtros-section">
+                <div class="filtros-container">
+                    <h3>Filtrar por Categoria</h3>
+                    <div class="filtros">
+                        <button class="filtro-btn active" onclick="filtrarProdutos('todos')">Todos</button>
+                        <button class="filtro-btn" onclick="filtrarProdutos('luvas')">Luvas</button>
+                        <button class="filtro-btn" onclick="filtrarProdutos('kimonos')">Kimonos</button>
+                        <button class="filtro-btn" onclick="filtrarProdutos('protecao')">Proteção</button>
+                        <button class="filtro-btn" onclick="filtrarProdutos('roupas')">Roupas</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="produtos-section">
+                <div class="produtos-grid-large">
+                    <div class="card-produto-grande" data-categoria="luvas">
+                        <div class="produto-imagem-grande">
+                            <div style="font-size: 5rem;">🥊</div>
+                            <div class="produto-badge">TOP</div>
+                        </div>
+                        <div class="produto-info-grande">
+                            <h3>Luva de Boxe "Gladiador"</h3>
+                            <p class="descricao">Luvas de boxe profissionais com couro premium de alta durabilidade. Perfeitas para treinos intensos e competições. Tamanho 12oz com excelente absorção de impacto.</p>
+                            <div class="specs">
+                                <span>Material: Couro Premium</span>
+                                <span>Tamanho: 12oz</span>
+                                <span>Cor: Preto/Vermelho</span>
+                            </div>
+                            <div class="produto-rating">
+                                <span class="stars">★★★★★</span>
+                                <span>(127 avaliações)</span>
+                            </div>
+                            <div class="produto-footer-grande">
+                                <span class="preco-grande">R$ 299,90</span>
+                                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Luva de Boxe Gladiador', 299.90)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-produto-grande" data-categoria="kimonos">
+                        <div class="produto-imagem-grande">
+                            <div style="font-size: 5rem;">👘</div>
+                            <div class="produto-badge">BESTSELLER</div>
+                        </div>
+                        <div class="produto-info-grande">
+                            <h3>Kimono BJJ "Elite"</h3>
+                            <p class="descricao">Kimono profissional com tecido trançado de 450g/m². Desenvolvido para máximo conforto e performance no tatame. Disponível em tamanhos A1 a A4.</p>
+                            <div class="specs">
+                                <span>Material: Algodão Trançado</span>
+                                <span>Peso: 450g/m²</span>
+                                <span>Tamanhos: A1-A4</span>
+                            </div>
+                            <div class="produto-rating">
+                                <span class="stars">★★★★★</span>
+                                <span>(89 avaliações)</span>
+                            </div>
+                            <div class="produto-footer-grande">
+                                <span class="preco-grande">R$ 450,00</span>
+                                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Kimono BJJ Elite', 450.00)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-produto-grande" data-categoria="protecao">
+                        <div class="produto-imagem-grande">
+                            <div style="font-size: 5rem;">🦷</div>
+                            <div class="produto-badge">NOVO</div>
+                        </div>
+                        <div class="produto-info-grande">
+                            <h3>Protetor Bucal "Defesa"</h3>
+                            <p class="descricao">Protetor bucal de dupla camada com moldagem personalizada. Oferece máxima proteção contra impactos. Confortável e fácil de usar.</p>
+                            <div class="specs">
+                                <span>Camadas: Dupla</span>
+                                <span>Moldável: Sim</span>
+                                <span>Absorção: Alta</span>
+                            </div>
+                            <div class="produto-rating">
+                                <span class="stars">★★★★★</span>
+                                <span>(45 avaliações)</span>
+                            </div>
+                            <div class="produto-footer-grande">
+                                <span class="preco-grande">R$ 79,90</span>
+                                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Protetor Bucal Defesa', 79.90)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-produto-grande" data-categoria="roupas">
+                        <div class="produto-imagem-grande">
+                            <div style="font-size: 5rem;">👕</div>
+                        </div>
+                        <div class="produto-info-grande">
+                            <h3>Camiseta Spartan Premium</h3>
+                            <p class="descricao">Camiseta de treino com logo Spartan bordado. Feita em algodão 100% de alta qualidade. Perfeita para treinos e uso casual.</p>
+                            <div class="specs">
+                                <span>Material: Algodão 100%</span>
+                                <span>Tamanhos: P-GG</span>
+                                <span>Cor: Preto</span>
+                            </div>
+                            <div class="produto-rating">
+                                <span class="stars">★★★★☆</span>
+                                <span>(67 avaliações)</span>
+                            </div>
+                            <div class="produto-footer-grande">
+                                <span class="preco-grande">R$ 89,90</span>
+                                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Camiseta Spartan Premium', 89.90)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-produto-grande" data-categoria="roupas">
+                        <div class="produto-imagem-grande">
+                            <div style="font-size: 5rem;">🩳</div>
+                        </div>
+                        <div class="produto-info-grande">
+                            <h3>Shorts de Luta "Combate"</h3>
+                            <p class="descricao">Shorts profissionais com tecido respirável e flexível. Design ergonômico para máxima liberdade de movimento durante treinos e competições.</p>
+                            <div class="specs">
+                                <span>Material: Poliéster Respirável</span>
+                                <span>Tamanhos: P-GG</span>
+                                <span>Cor: Preto/Vermelho</span>
+                            </div>
+                            <div class="produto-rating">
+                                <span class="stars">★★★★★</span>
+                                <span>(92 avaliações)</span>
+                            </div>
+                            <div class="produto-footer-grande">
+                                <span class="preco-grande">R$ 149,90</span>
+                                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Shorts de Luta Combate', 149.90)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-produto-grande" data-categoria="protecao">
+                        <div class="produto-imagem-grande">
+                            <div style="font-size: 5rem;">🎗️</div>
+                        </div>
+                        <div class="produto-info-grande">
+                            <h3>Bandagens Elásticas "Força"</h3>
+                            <p class="descricao">Bandagens elásticas de alta qualidade para proteção de mãos e pulsos. Oferece suporte firme e conforto durante treinos.</p>
+                            <div class="specs">
+                                <span>Material: Algodão Elástico</span>
+                                <span>Comprimento: 4,5m</span>
+                                <span>Cor: Preto</span>
+                            </div>
+                            <div class="produto-rating">
+                                <span class="stars">★★★★☆</span>
+                                <span>(54 avaliações)</span>
+                            </div>
+                            <div class="produto-footer-grande">
+                                <span class="preco-grande">R$ 34,90</span>
+                                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Bandagens Elásticas Força', 34.90)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================
+             PÁGINA SOBRE
+             ============================================ -->
+        <div id="sobre" class="page">
+            <section class="page-header">
+                <h1>Sobre a Spartan Accessories</h1>
+                <p>Conheça nossa história de excelência</p>
+            </section>
+
+            <section class="missao-visao">
+                <div class="mvv-grid">
+                    <div class="mvv-card">
+                        <h3>🎯 Missão</h3>
+                        <p>Fornecer equipamentos de luta de alta qualidade que potencializam o desempenho de atletas, desde iniciantes até profissionais.</p>
+                    </div>
+                    <div class="mvv-card">
+                        <h3>🔭 Visão</h3>
+                        <p>Ser a marca mais confiável e inovadora em equipamentos de luta no Brasil, reconhecida pela qualidade e excelência.</p>
+                    </div>
+                    <div class="mvv-card">
+                        <h3>💎 Valores</h3>
+                        <p>Qualidade, Inovação, Integridade, Comprometimento com o cliente e Paixão pelo esporte.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="timeline">
+                <h2>Nossa Trajetória</h2>
+                <div class="timeline-items">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2015</div>
+                        <div class="timeline-content">
+                            <h4>Fundação</h4>
+                            <p>Spartan Accessories é fundada com o objetivo de revolucionar o mercado de equipamentos de luta.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2017</div>
+                        <div class="timeline-content">
+                            <h4>Expansão Nacional</h4>
+                            <p>Ampliamos nossa presença para todo o Brasil, atendendo lutadores em mais de 20 estados.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2019</div>
+                        <div class="timeline-content">
+                            <h4>Certificações Internacionais</h4>
+                            <p>Obtemos certificações ISO 9001 e ABNT, garantindo qualidade internacional.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-content">
+                            <h4>Inovação Digital</h4>
+                            <p>Lançamos nossa plataforma e-commerce com experiência de compra premium.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="estatisticas">
+                <h2>Nossos Números</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>5000+</h3>
+                        <p>Clientes Satisfeitos</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>50+</h3>
+                        <p>Produtos Disponíveis</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>9</h3>
+                        <p>Anos de Experiência</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>4.8★</h3>
+                        <p>Avaliação Média</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================
+             PÁGINA CONTATO
+             ============================================ -->
+        <div id="contato" class="page">
+            <section class="page-header">
+                <h1>Entre em Contato</h1>
+                <p>Estamos aqui para ajudar você</p>
+            </section>
+
+            <section class="contato-section">
+                <div class="contato-container">
+                    <div class="contato-info">
+                        <h2>Informações de Contato</h2>
+                        
+                        <div class="info-card">
+                            <h3>📧 Email</h3>
+                            <p><a href="mailto:contato@spartan.com.br">contato@spartan.com.br</a></p>
+                            <p><a href="mailto:vendas@spartan.com.br">vendas@spartan.com.br</a></p>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>📱 Telefone</h3>
+                            <p><a href="tel:+5511999999999">(11) 9999-9999</a></p>
+                            <p><a href="tel:+551133333333">(11) 3333-3333</a></p>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>📍 Endereço</h3>
+                            <p>Rua Espartana, 1000<br>São Paulo, SP 01234-567<br>Brasil</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>🕐 Horário de Funcionamento</h3>
+                            <p>Segunda a Sexta: 09:00 - 18:00<br>Sábado: 10:00 - 14:00<br>Domingo: Fechado</p>
+                        </div>
+
+                        <div class="redes-sociais">
+                            <h3>Redes Sociais</h3>
+                            <div class="social-links">
+                                <a href="#" class="social-link">Facebook</a>
+                                <a href="#" class="social-link">Instagram</a>
+                                <a href="#" class="social-link">WhatsApp</a>
+                                <a href="#" class="social-link">YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contato-form">
+                        <h2>Envie uma Mensagem</h2>
+                        <form onsubmit="enviarFormulario(event)">
+                            <div class="form-group">
+                                <label for="nome">Nome Completo *</label>
+                                <input type="text" id="nome" name="nome" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="telefone">Telefone</label>
+                                <input type="tel" id="telefone" name="telefone">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="assunto">Assunto *</label>
+                                <select id="assunto" name="assunto" required>
+                                    <option value="">Selecione um assunto</option>
+                                    <option value="duvida">Dúvida sobre Produtos</option>
+                                    <option value="pedido">Informação sobre Pedido</option>
+                                    <option value="reclamacao">Reclamação</option>
+                                    <option value="sugestao">Sugestão</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mensagem">Mensagem *</label>
+                                <textarea id="mensagem" name="mensagem" rows="6" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg btn-full">Enviar Mensagem</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section class="faq-section">
+                <h2>Perguntas Frequentes</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <h3>Qual é o prazo de entrega?</h3>
+                        <p>Entregamos em todo o Brasil em 3-7 dias úteis, dependendo da localização. Oferecemos rastreamento em tempo real.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Vocês aceitam devoluções?</h3>
+                        <p>Sim! Aceitamos devoluções em até 30 dias após a compra, desde que o produto esteja em perfeito estado.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Qual é a forma de pagamento?</h3>
+                        <p>Aceitamos Cartão de Crédito, Débito, PIX, Boleto Bancário e Transferência Bancária.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Os produtos têm garantia?</h3>
+                        <p>Todos os nossos produtos têm garantia de 1 ano contra defeitos de fabricação.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Vocês fazem vendas no atacado?</h3>
+                        <p>Sim! Para consultar preços especiais no atacado, entre em contato através do email vendas@spartan.com.br</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Como rastrear meu pedido?</h3>
+                        <p>Você receberá um código de rastreamento por email após o envio. Basta acessar o site da transportadora com esse código.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================
+             PÁGINA CARRINHO
+             ============================================ -->
+        <div id="carrinho" class="page">
+            <section class="page-header">
+                <h1>Seu Carrinho de Compras</h1>
+                <p>Revise seus itens antes de finalizar</p>
+            </section>
+
+            <section class="carrinho-page">
+                <div class="carrinho-container">
+                    <div class="carrinho-items-container">
+                        <h2>Itens do Carrinho</h2>
+                        <div id="carrinho-items-page" class="carrinho-items-list">
+                            <p class="carrinho-vazio-page">Seu carrinho está vazio</p>
+                        </div>
+                    </div>
+
+                    <div class="carrinho-resumo">
+                        <h2>Resumo do Pedido</h2>
+                        
+                        <div class="resumo-item">
+                            <span>Subtotal:</span>
+                            <span id="resumo-subtotal">R$ 0,00</span>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span>Frete:</span>
+                            <span id="resumo-frete">R$ 0,00</span>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span>Desconto:</span>
+                            <span id="resumo-desconto">R$ 0,00</span>
+                        </div>
+
+                        <div class="resumo-total">
+                            <span>Total:</span>
+                            <span id="resumo-total">R$ 0,00</span>
+                        </div>
+
+                        <div class="cupom-section">
+                            <input type="text" id="cupom-input" placeholder="Código do cupom">
+                            <button class="btn btn-secondary" onclick="aplicarCupom()">Aplicar</button>
+                        </div>
+
+                        <button class="btn btn-primary btn-lg btn-full" onclick="mostrarPagina('checkout')">Ir para Checkout</button>
+                        <button class="btn btn-outline btn-lg btn-full" onclick="mostrarPagina('produtos')">Continuar Comprando</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================
+             PÁGINA CHECKOUT
+             ============================================ -->
+        <div id="checkout" class="page">
+            <section class="page-header">
+                <h1>Finalizar Compra</h1>
+                <p>Complete seus dados para confirmar o pedido</p>
+            </section>
+
+            <section class="checkout-section">
+                <div class="checkout-container">
+                    <div class="checkout-form">
+                        <h2>Dados do Pedido</h2>
+                        
+                        <div class="form-section">
+                            <h3>Dados Pessoais</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkout-nome">Nome Completo *</label>
+                                    <input type="text" id="checkout-nome" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout-email">Email *</label>
+                                    <input type="email" id="checkout-email" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkout-telefone">Telefone *</label>
+                                    <input type="tel" id="checkout-telefone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout-cpf">CPF *</label>
+                                    <input type="text" id="checkout-cpf" placeholder="000.000.000-00" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Endereço de Entrega</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkout-cep">CEP *</label>
+                                    <input type="text" id="checkout-cep" placeholder="00000-000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout-rua">Rua *</label>
+                                    <input type="text" id="checkout-rua" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkout-numero">Número *</label>
+                                    <input type="text" id="checkout-numero" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout-complemento">Complemento</label>
+                                    <input type="text" id="checkout-complemento">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkout-bairro">Bairro *</label>
+                                    <input type="text" id="checkout-bairro" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout-cidade">Cidade *</label>
+                                    <input type="text" id="checkout-cidade" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout-estado">Estado *</label>
+                                    <select id="checkout-estado" required>
+                                        <option value="">Selecione</option>
+                                        <option value="SP">SP</option>
+                                        <option value="RJ">RJ</option>
+                                        <option value="MG">MG</option>
+                                        <option value="BA">BA</option>
+                                        <option value="PR">PR</option>
+                                        <option value="RS">RS</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Método de Pagamento</h3>
+                            
+                            <div class="payment-options">
+                                <div class="payment-option">
+                                    <input type="radio" id="cartao" name="pagamento" value="cartao" checked>
+                                    <label for="cartao" class="payment-label">
+                                        <span class="payment-icon">💳</span>
+                                        <span class="payment-title">Cartão de Crédito</span>
+                                    </label>
+                                </div>
+
+                                <div class="payment-option">
+                                    <input type="radio" id="pix" name="pagamento" value="pix">
+                                    <label for="pix" class="payment-label">
+                                        <span class="payment-icon">📱</span>
+                                        <span class="payment-title">PIX</span>
+                                    </label>
+                                </div>
+
+                                <div class="payment-option">
+                                    <input type="radio" id="boleto" name="pagamento" value="boleto">
+                                    <label for="boleto" class="payment-label">
+                                        <span class="payment-icon">📄</span>
+                                        <span class="payment-title">Boleto Bancário</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div id="cartao-dados" class="payment-details">
+                                <h4>Dados do Cartão</h4>
+                                <div class="form-group">
+                                    <label for="numero-cartao">Número do Cartão *</label>
+                                    <input type="text" id="numero-cartao" placeholder="0000 0000 0000 0000" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="validade">Validade *</label>
+                                        <input type="text" id="validade" placeholder="MM/AA" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cvv">CVV *</label>
+                                        <input type="text" id="cvv" placeholder="000" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="titular">Titular *</label>
+                                        <input type="text" id="titular" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="pix-dados" class="payment-details" style="display: none;">
+                                <h4>Pagamento via PIX</h4>
+                                <p>Após confirmar o pedido, você receberá a chave PIX para realizar o pagamento.</p>
+                            </div>
+
+                            <div id="boleto-dados" class="payment-details" style="display: none;">
+                                <h4>Pagamento via Boleto</h4>
+                                <p>Após confirmar o pedido, você receberá o boleto por email para pagamento.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="termos" required>
+                                <label for="termos">Concordo com os <a href="#">Termos e Condições</a> e <a href="#">Política de Privacidade</a></label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary btn-lg btn-full" onclick="finalizarPedido()">Confirmar Pedido</button>
+                    </div>
+
+                    <div class="checkout-resumo">
+                        <h2>Resumo do Pedido</h2>
+                        
+                        <div id="resumo-items-checkout" class="resumo-items">
+                            <!-- Itens serão inseridos aqui -->
+                        </div>
+
+                        <div class="resumo-linha">
+                            <span>Subtotal:</span>
+                            <span id="resumo-subtotal-checkout">R$ 0,00</span>
+                        </div>
+
+                        <div class="resumo-linha">
+                            <span>Frete:</span>
+                            <span id="resumo-frete-checkout">R$ 15,00</span>
+                        </div>
+
+                        <div class="resumo-linha resumo-total">
+                            <span>Total:</span>
+                            <span id="resumo-total-checkout">R$ 0,00</span>
+                        </div>
+
+                        <div class="seguranca-info">
+                            <p>🔒 Seus dados estão seguros e criptografados</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sobre Nós</h4>
+                    <p>Spartan Accessories é especializada em equipamentos e uniformes de luta de alta qualidade.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a onclick="mostrarPagina('inicio')">Início</a></li>
+                        <li><a onclick="mostrarPagina('produtos')">Produtos</a></li>
+                        <li><a onclick="mostrarPagina('sobre')">Sobre</a></li>
+                        <li><a onclick="mostrarPagina('contato')">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>Email: contato@spartan.com.br</p>
+                    <p>Telefone: (11) 9999-9999</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Spartan Accessories. Todos os direitos reservados.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================
+        // FUNÇÕES DE NAVEGAÇÃO
+        // ============================================
+
+        function mostrarPagina(nomePagina) {
+            // Ocultar todas as páginas
+            const paginas = document.querySelectorAll('.page');
+            paginas.forEach(pagina => pagina.classList.remove('active'));
+
+            // Mostrar página selecionada
+            const pagina = document.getElementById(nomePagina);
+            if (pagina) {
+                pagina.classList.add('active');
+            }
+
+            // Atualizar links de navegação
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Fechar dropdown do carrinho
+            document.getElementById('carrinho-dropdown').classList.remove('active');
+
+            // Scroll para o topo
+            window.scrollTo(0, 0);
+
+            // Atualizar páginas específicas
+            if (nomePagina === 'carrinho') {
+                atualizarCarrinhoPage();
+            } else if (nomePagina === 'checkout') {
+                atualizarCheckout();
+            }
+        }
+
+        // ============================================
+        // FUNÇÕES DO CARRINHO
+        // ============================================
+
+        function adicionarAoCarrinho(nome, preco) {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            
+            const produtoExistente = carrinho.find(item => item.nome === nome);
+            
+            if (produtoExistente) {
+                produtoExistente.quantidade++;
+            } else {
+                carrinho.push({
+                    nome: nome,
+                    preco: preco,
+                    quantidade: 1
+                });
+            }
+            
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            atualizarCarrinho();
+            alert(`${nome} adicionado ao carrinho!`);
+        }
+
+        function atualizarCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            const badge = document.getElementById('carrinho-badge');
+            const container = document.getElementById('carrinho-items');
+            
+            const totalItens = carrinho.reduce((total, item) => total + item.quantidade, 0);
+            badge.textContent = totalItens;
+            
+            if (carrinho.length === 0) {
+                container.innerHTML = '<p class="carrinho-vazio">Seu carrinho está vazio</p>';
+                document.getElementById('carrinho-total').textContent = 'R$ 0,00';
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            
+            carrinho.forEach((item, index) => {
+                const subtotal = item.preco * item.quantidade;
+                total += subtotal;
+                
+                html += `
+                    <div class="carrinho-item">
+                        <div>
+                            <strong>${item.nome}</strong>
+                            <p>R$ ${item.preco.toFixed(2)} x ${item.quantidade}</p>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button onclick="removerDoCarrinho(${index})" style="background: none; border: none; color: #DC2626; cursor: pointer; font-size: 1.2rem;">✕</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            document.getElementById('carrinho-total').textContent = `R$ ${total.toFixed(2)}`;
+        }
+
+        function removerDoCarrinho(index) {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            carrinho.splice(index, 1);
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            atualizarCarrinho();
+        }
+
+        function toggleCarrinhoDropdown() {
+            const dropdown = document.getElementById('carrinho-dropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function atualizarCarrinhoPage() {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            const container = document.getElementById('carrinho-items-page');
+            
+            if (carrinho.length === 0) {
+                container.innerHTML = '<p class="carrinho-vazio-page">Seu carrinho está vazio</p>';
+                document.getElementById('resumo-subtotal').textContent = 'R$ 0,00';
+                document.getElementById('resumo-total').textContent = 'R$ 0,00';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            carrinho.forEach((item, index) => {
+                const subtotal = item.preco * item.quantidade;
+                total += subtotal;
+                
+                html += `
+                    <div class="carrinho-item-page">
+                        <div class="item-info">
+                            <h3>${item.nome}</h3>
+                            <p>R$ ${item.preco.toFixed(2)}</p>
+                        </div>
+                        <div class="item-quantidade">
+                            <button onclick="diminuirQuantidade(${index})">-</button>
+                            <input type="number" value="${item.quantidade}" readonly>
+                            <button onclick="aumentarQuantidade(${index})">+</button>
+                        </div>
+                        <div class="item-subtotal">
+                            <p>R$ ${subtotal.toFixed(2)}</p>
+                        </div>
+                        <button class="btn-remover" onclick="removerDoCarrinho(${index})">✕</button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            document.getElementById('resumo-subtotal').textContent = `R$ ${total.toFixed(2)}`;
+            document.getElementById('resumo-total').textContent = `R$ ${total.toFixed(2)}`;
+        }
+
+        function aumentarQuantidade(index) {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            carrinho[index].quantidade++;
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            atualizarCarrinhoPage();
+            atualizarCarrinho();
+        }
+
+        function diminuirQuantidade(index) {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            if (carrinho[index].quantidade > 1) {
+                carrinho[index].quantidade--;
+                localStorage.setItem('carrinho', JSON.stringify(carrinho));
+                atualizarCarrinhoPage();
+                atualizarCarrinho();
+            }
+        }
+
+        function aplicarCupom() {
+            const cupom = document.getElementById('cupom-input').value;
+            if (cupom === 'SPARTAN10') {
+                alert('Cupom aplicado! Desconto de 10%');
+                const subtotal = parseFloat(document.getElementById('resumo-subtotal').textContent.replace('R$ ', ''));
+                const desconto = subtotal * 0.1;
+                document.getElementById('resumo-desconto').textContent = 'R$ -' + desconto.toFixed(2);
+                const total = subtotal - desconto;
+                document.getElementById('resumo-total').textContent = 'R$ ' + total.toFixed(2);
+            } else {
+                alert('Cupom inválido');
+            }
+        }
+
+        // ============================================
+        // FUNÇÕES DO CHECKOUT
+        // ============================================
+
+        function atualizarCheckout() {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            const resumoItems = document.getElementById('resumo-items-checkout');
+            let total = 0;
+
+            if (carrinho.length === 0) {
+                resumoItems.innerHTML = '<p>Seu carrinho está vazio</p>';
+                return;
+            }
+
+            let html = '';
+            carrinho.forEach(item => {
+                const subtotal = item.preco * item.quantidade;
+                total += subtotal;
+                html += `
+                    <div class="resumo-item">
+                        <span>${item.nome} x${item.quantidade}</span>
+                        <span>R$ ${subtotal.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            resumoItems.innerHTML = html;
+            const frete = 15.00;
+            const totalComFrete = total + frete;
+            
+            document.getElementById('resumo-subtotal-checkout').textContent = `R$ ${total.toFixed(2)}`;
+            document.getElementById('resumo-total-checkout').textContent = `R$ ${totalComFrete.toFixed(2)}`;
+        }
+
+        function finalizarPedido() {
+            const nome = document.getElementById('checkout-nome').value;
+            const email = document.getElementById('checkout-email').value;
+            const pagamento = document.querySelector('input[name="pagamento"]:checked').value;
+
+            if (!nome || !email) {
+                alert('Por favor, preencha todos os dados obrigatórios!');
+                return;
+            }
+
+            const numeroPedido = Math.floor(Math.random() * 1000000);
+            alert(`Pedido #${numeroPedido} confirmado com sucesso!\\n\\nUm email de confirmação foi enviado para ${email}`);
+            
+            localStorage.setItem('carrinho', JSON.stringify([]));
+            atualizarCarrinho();
+            
+            setTimeout(() => {
+                mostrarPagina('inicio');
+            }, 2000);
+        }
+
+        // ============================================
+        // FUNÇÕES DE FILTRO
+        // ============================================
+
+        function filtrarProdutos(categoria) {
+            const produtos = document.querySelectorAll('[data-categoria]');
+            const botoes = document.querySelectorAll('.filtro-btn');
+            
+            botoes.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            produtos.forEach(produto => {
+                if (categoria === 'todos' || produto.dataset.categoria === categoria) {
+                    produto.style.display = 'block';
+                } else {
+                    produto.style.display = 'none';
+                }
+            });
+        }
+
+        // ============================================
+        // FUNÇÕES DE FORMULÁRIO
+        // ============================================
+
+        function enviarFormulario(event) {
+            event.preventDefault();
+            alert('Obrigado! Sua mensagem foi enviada com sucesso. Entraremos em contato em breve!');
+            event.target.reset();
+        }
+
+        // ============================================
+        // ALTERNÂNCIA DE MÉTODOS DE PAGAMENTO
+        // ============================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            atualizarCarrinho();
+
+            document.querySelectorAll('input[name="pagamento"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    document.getElementById('cartao-dados').style.display = 'none';
+                    document.getElementById('pix-dados').style.display = 'none';
+                    document.getElementById('boleto-dados').style.display = 'none';
+                    
+                    if (this.value === 'cartao') {
+                        document.getElementById('cartao-dados').style.display = 'block';
+                    } else if (this.value === 'pix') {
+                        document.getElementById('pix-dados').style.display = 'block';
+                    } else if (this.value === 'boleto') {
+                        document.getElementById('boleto-dados').style.display = 'block';
+                    }
+                });
+            });
+
+            document.addEventListener('click', function(event) {
+                const dropdown = document.getElementById('carrinho-dropdown');
+                const carrinhoIcon = document.querySelector('.carrinho-icon-container');
+                
+                if (!carrinhoIcon.contains(event.target)) {
+                    dropdown.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
